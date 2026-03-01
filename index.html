@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ravindo Learning – Sistem HVAC & Refrigerasi Kapal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy2: #0D2244;
+    --teal: #0E7FA3;
+    --ltblue: #38BDF8;
+    --accent: #F59E0B;
+    --accent2: #FCD34D;
+    --white: #F8FAFC;
+    --muted: #94A3B8;
+    --card: #0F1E35;
+    --border: rgba(56, 189, 248, 0.15);
+    --glow: rgba(14, 127, 163, 0.3);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10, 22, 40, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--teal), var(--ltblue));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  .nav-logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo-text span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ltblue); }
+
+  .nav-cta {
+    background: var(--teal);
+    color: var(--white) !important;
+    padding: 0.4rem 1.1rem;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--ltblue) !important; color: var(--navy) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 2rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(14,127,163,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 70%, rgba(245,158,11,0.08) 0%, transparent 50%),
+      linear-gradient(170deg, #0A1628 0%, #0D2244 50%, #071020 100%);
+    z-index: 0;
+  }
+
+  /* Animated grid */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56,189,248,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+    animation: gridMove 20s linear infinite;
+  }
+
+  @keyframes gridMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(60px); }
+  }
+
+  /* Floating circles */
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.25;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+
+  .hero-orb-1 {
+    width: 500px; height: 500px;
+    background: var(--teal);
+    top: -10%; right: 5%;
+    animation-delay: 0s;
+  }
+
+  .hero-orb-2 {
+    width: 300px; height: 300px;
+    background: var(--accent);
+    bottom: 10%; left: 10%;
+    animation-delay: 3s;
+  }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(14,127,163,0.2);
+    border: 1px solid rgba(56,189,248,0.3);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-size: 0.8rem;
+    color: var(--ltblue);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    background: var(--ltblue);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.4); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 .line-accent { color: var(--ltblue); }
+  .hero h1 .line-gold { color: var(--accent); }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 580px;
+    margin-bottom: 2.5rem;
+    animation: fadeInUp 0.6s 0.2s ease both;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--teal), #0A6B8A);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+    box-shadow: 0 0 30px rgba(14,127,163,0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 50px rgba(14,127,163,0.6);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--ltblue);
+    color: var(--ltblue);
+    background: rgba(56,189,248,0.05);
+  }
+
+  /* Hero ship illustration */
+  .hero-visual {
+    position: absolute;
+    right: -2rem;
+    bottom: 0;
+    z-index: 1;
+    opacity: 0.08;
+    font-size: 22rem;
+    line-height: 1;
+    pointer-events: none;
+    animation: fadeInUp 1s 0.4s ease both;
+  }
+
+  /* Hero stats */
+  .hero-stats {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    animation: fadeInUp 0.6s 0.4s ease both;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--ltblue);
+  }
+
+  .hero-stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── INSTRUCTOR ── */
+  .instructor-strip {
+    position: relative;
+    z-index: 2;
+    background: rgba(14,127,163,0.12);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+  }
+
+  .instructor-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .instructor-avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+
+  .instructor-info strong {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--white);
+    font-size: 1rem;
+  }
+
+  .instructor-info span {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .instructor-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-left: auto;
+  }
+
+  .tag {
+    background: rgba(56,189,248,0.1);
+    border: 1px solid rgba(56,189,248,0.2);
+    color: var(--ltblue);
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    position: relative;
+    z-index: 2;
+    padding: 5rem 2rem;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 40px;
+    height: 1px;
+    background: var(--teal);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 500px;
+    margin-bottom: 3rem;
+    line-height: 1.7;
+  }
+
+  /* ── OVERVIEW CARDS ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .overview-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .overview-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--ltblue));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .overview-card:hover::before { transform: scaleX(1); }
+  .overview-card:hover { border-color: rgba(56,189,248,0.3); transform: translateY(-3px); }
+
+  .overview-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .overview-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+  }
+
+  .overview-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── MODULES GRID ── */
+  .modules-section {
+    background: linear-gradient(180deg, transparent, rgba(10,34,68,0.5), transparent);
+  }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .module-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .module-card:hover {
+    border-color: rgba(56,189,248,0.4);
+    background: rgba(15,30,53,0.9);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 30px rgba(14,127,163,0.1);
+  }
+
+  .module-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--accent));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .module-card:hover::after { transform: scaleX(1); }
+
+  .module-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .module-week {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--teal);
+    background: rgba(14,127,163,0.15);
+    border: 1px solid rgba(14,127,163,0.3);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .module-icon {
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+
+  .module-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--white);
+    line-height: 1.3;
+  }
+
+  .module-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .module-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .module-tags {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .module-tag {
+    font-size: 0.7rem;
+    background: rgba(245,158,11,0.1);
+    border: 1px solid rgba(245,158,11,0.2);
+    color: var(--accent2);
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+
+  .module-arrow {
+    color: var(--teal);
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+  }
+
+  .module-card:hover .module-arrow { transform: translateX(4px); }
+
+  /* Part dividers */
+  .part-divider {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.5rem 0;
+  }
+
+  .part-divider-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .part-divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(245,158,11,0.3), transparent);
+  }
+
+  /* ── CURRICULUM TABLE ── */
+  .curriculum-section {
+    background: rgba(10,22,40,0.5);
+  }
+
+  .curriculum-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .curriculum-table thead th {
+    background: rgba(14,127,163,0.2);
+    padding: 0.85rem 1rem;
+    text-align: left;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ltblue);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .curriculum-table tbody tr {
+    border-bottom: 1px solid rgba(56,189,248,0.06);
+    transition: background 0.2s;
+  }
+
+  .curriculum-table tbody tr:hover {
+    background: rgba(14,127,163,0.08);
+  }
+
+  .curriculum-table td {
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+  }
+
+  .curriculum-table td:first-child {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--teal);
+    white-space: nowrap;
+  }
+
+  .curriculum-table td strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .curriculum-table td:last-child {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .badge-uts, .badge-uas {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .badge-uts { background: rgba(245,158,11,0.2); color: var(--accent); border: 1px solid rgba(245,158,11,0.3); }
+  .badge-uas { background: rgba(14,127,163,0.2); color: var(--ltblue); border: 1px solid rgba(56,189,248,0.3); }
+
+  /* ── HOW IT WORKS ── */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    position: relative;
+  }
+
+  .step-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: rgba(56,189,248,0.12);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .step-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+  }
+
+  .step-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 10, 20, 0.92);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+    backdrop-filter: blur(8px);
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: #0D1E35;
+    border: 1px solid rgba(56,189,248,0.25);
+    border-radius: 20px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    transform: scale(0.95) translateY(20px);
+    transition: transform 0.25s;
+    position: relative;
+  }
+
+  .modal-overlay.active .modal {
+    transform: scale(1) translateY(0);
+  }
+
+  .modal-header {
+    padding: 2rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: #0D1E35;
+    z-index: 2;
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .modal-week-badge {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--teal);
+    background: rgba(14,127,163,0.15);
+    border: 1px solid rgba(14,127,163,0.3);
+    padding: 0.2rem 0.7rem;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+  }
+
+  .modal-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .modal-close {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .modal-close:hover { background: rgba(255,255,255,0.1); color: var(--white); }
+
+  .modal-body {
+    padding: 1.5rem 2rem 2rem;
+  }
+
+  .modal-section {
+    margin-bottom: 1.75rem;
+  }
+
+  .modal-section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .modal-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .modal-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .modal-list li::before {
+    content: '→';
+    color: var(--teal);
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+    font-size: 0.85rem;
+  }
+
+  .modal-integration {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .modal-int-tag {
+    background: rgba(245,158,11,0.1);
+    border: 1px solid rgba(245,158,11,0.25);
+    color: var(--accent2);
+    padding: 0.3rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .modal-task {
+    background: rgba(14,127,163,0.1);
+    border: 1px solid rgba(56,189,248,0.2);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+    color: var(--white);
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 2;
+    background: #060E1A;
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+
+  .footer-logo span { color: var(--accent); }
+
+  .footer-desc {
+    color: var(--muted);
+    font-size: 0.875rem;
+    max-width: 480px;
+    line-height: 1.6;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--ltblue); }
+
+  .footer-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .footer-copy {
+    color: rgba(148,163,184,0.5);
+    font-size: 0.8rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { padding: 5rem 1.5rem 3rem; }
+    .hero-visual { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    section { padding: 3rem 1.5rem; }
+    .instructor-strip .instructor-tags { display: none; }
+    .modules-grid { grid-template-columns: 1fr; }
+    .modal-body { padding: 1rem 1.25rem 1.5rem; }
+    .modal-header { padding: 1.5rem 1.25rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">⚓</div>
+    <span class="nav-logo-text">Ravindo <span>Learning</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#modules">Modul</a></li>
+    <li><a href="#curriculum">Kurikulum</a></li>
+    <li><a href="#modules" class="nav-cta">Mulai Belajar →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-visual">🚢</div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      D4 Teknologi Rekayasa Permesinan Kapal
+    </div>
+
+    <h1>
+      <span class="line-accent">Sistem HVAC</span><br>
+      & <span class="line-gold">Refrigerasi</span><br>
+      Kapal
+    </h1>
+
+    <p class="hero-desc">
+      Modul pembelajaran lengkap 16 minggu tentang sistem pendinginan dan tata udara di atas kapal — terintegrasi dengan Main Engine, Generator, Boiler, Purifier, dan seluruh permesinan kapal.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#modules" class="btn-primary">
+        📚 Lihat Semua Modul
+      </a>
+      <a href="#curriculum" class="btn-secondary">
+        📋 Kurikulum Lengkap
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">16</div>
+        <div class="hero-stat-label">Minggu Perkuliahan</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">3 SKS</div>
+        <div class="hero-stat-label">Beban Studi</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">5+</div>
+        <div class="hero-stat-label">Sistem Terintegrasi</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">IMO</div>
+        <div class="hero-stat-label">Standar Internasional</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTOR STRIP -->
+<div class="instructor-strip">
+  <div class="instructor-inner">
+    <div class="instructor-avatar">RS</div>
+    <div class="instructor-info">
+      <strong>Rafael Sukirno, CE</strong>
+      <span>Dosen Pengampu  •  Teknik Permesinan Kapal  •  Universitas Hang Tuah</span>
+    </div>
+    <div class="instructor-tags">
+      <span class="tag">STCW Certified</span>
+      <span class="tag">Marine Engineer</span>
+      <span class="tag">HVAC Specialist</span>
+      <span class="tag">Bulk Carrier</span>
+      <span class="tag">Container Ship</span>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="container">
+    <div class="section-label">Apa yang Dipelajari</div>
+    <h2 class="section-title">Cakupan Materi<br>Komprehensif</h2>
+    <p class="section-sub">Dari teori dasar kontrol otomatis hingga sistem HVAC & refrigerasi kapal yang terintegrasi penuh.</p>
+
+    <div class="overview-grid fade-in">
+      <div class="overview-card">
+        <span class="overview-icon">⚙️</span>
+        <h3>Kontrol Otomatis</h3>
+        <p>ON-OFF, PID, Sequential — prinsip, tuning, dan simulasi pada permesinan kapal nyata.</p>
+      </div>
+      <div class="overview-card">
+        <span class="overview-icon">❄️</span>
+        <h3>Sistem Refrigerasi</h3>
+        <p>Kompresi uap, chiller room, freezer room, provision store — hingga reefer container.</p>
+      </div>
+      <div class="overview-card">
+        <span class="overview-icon">💨</span>
+        <h3>Marine HVAC</h3>
+        <p>Chilled water system, AHU/FCU, ventilasi engine room, kontrol suhu kabin kapal.</p>
+      </div>
+      <div class="overview-card">
+        <span class="overview-icon">🔧</span>
+        <h3>Permesinan Terintegrasi</h3>
+        <p>Integrasi ME, Generator, Boiler, Purifier, Pompa, Deck Machinery dalam satu sistem kontrol.</p>
+      </div>
+      <div class="overview-card">
+        <span class="overview-icon">🛡️</span>
+        <h3>Protective Devices</h3>
+        <p>Alarm, trip sistem, SOLAS requirements, ISM Code — keselamatan permesinan kapal.</p>
+      </div>
+      <div class="overview-card">
+        <span class="overview-icon">🚢</span>
+        <h3>Studi Kasus Nyata</h3>
+        <p>Bulk carrier & container ship — arsitektur kontrol, reefer monitoring, ECR automation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section id="modules" class="modules-section">
+  <div class="container">
+    <div class="section-label">16 Minggu Perkuliahan</div>
+    <h2 class="section-title">Modul Pembelajaran</h2>
+    <p class="section-sub">Klik setiap modul untuk melihat detail materi, tujuan pembelajaran, dan tugas.</p>
+
+    <div class="modules-grid fade-in" id="modulesGrid">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM TABLE -->
+<section id="curriculum" class="curriculum-section">
+  <div class="container">
+    <div class="section-label">Rencana Pembelajaran</div>
+    <h2 class="section-title">Tabel Kurikulum</h2>
+    <p class="section-sub">Jadwal dan bobot penilaian seluruh perkuliahan.</p>
+
+    <div style="overflow-x: auto; border-radius: 12px; border: 1px solid var(--border);">
+    <table class="curriculum-table fade-in">
+      <thead>
+        <tr>
+          <th>Minggu</th>
+          <th>Topik Utama</th>
+          <th>Sub-Materi</th>
+          <th>Penilaian</th>
+        </tr>
+      </thead>
+      <tbody id="curriculumBody">
+        <!-- Generated by JS -->
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section id="howto">
+  <div class="container">
+    <div class="section-label">Cara Penggunaan</div>
+    <h2 class="section-title">Cara Menggunakan<br>Modul Ini</h2>
+    <div class="steps-grid fade-in">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <span class="step-icon">📖</span>
+        <h3>Baca Materi</h3>
+        <p>Pelajari setiap modul secara berurutan. Setiap minggu membangun di atas materi minggu sebelumnya.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <span class="step-icon">💻</span>
+        <h3>Simulasi & Praktik</h3>
+        <p>Gunakan ER Simulator dan software PLC untuk mempraktikkan materi. Lab praktik tersedia di kampus.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <span class="step-icon">📝</span>
+        <h3>Kerjakan Tugas</h3>
+        <p>Setiap modul dilengkapi tugas. Upload via E-Learning hangtuah.siakadcloud.com sebelum tenggat.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <span class="step-icon">🏆</span>
+        <h3>Proyek Akhir</h3>
+        <p>Minggu 15-16: Rancang & presentasikan sistem kontrol permesinan kapal pilihan Anda.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-week-badge" id="modalWeekBadge"></div>
+        <h2 id="modalTitle"></h2>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Ravindo <span>Learning</span></div>
+    <p class="footer-desc">
+      Platform pembelajaran digital untuk Taruna D4 Teknologi Rekayasa Permesinan Kapal. Disusun sesuai standar STCW dan IMO Model Course.
+    </p>
+    <div class="footer-links">
+      <a href="#overview">Overview</a>
+      <a href="#modules">Modul</a>
+      <a href="#curriculum">Kurikulum</a>
+    </div>
+    <div class="footer-divider"></div>
+    <p class="footer-copy">
+      © 2025 Ravindo Learning Modules • Disusun oleh <strong style="color: var(--ltblue)">Rafael Sukirno, CE</strong> • D4 TRPK Universitas Hang Tuah • Semua hak dilindungi
+    </p>
+  </div>
+</footer>
+
+<script>
+const modules = [
+  {
+    week: 1,
+    icon: "🎛️",
+    title: "Dasar-dasar Kontrol Otomatis",
+    subtitle: "Pengantar Sistem Kontrol pada Permesinan Kapal",
+    desc: "Memahami konsep dasar open-loop vs closed-loop, elemen sistem kontrol, dan penerapannya pada seluruh permesinan kapal.",
+    tags: ["Kontrol Dasar", "Overview Kapal"],
+    objectives: [
+      "Memahami konsep open-loop dan closed-loop control system",
+      "Mengidentifikasi 4 elemen utama sistem kontrol: Sensor, Controller, Actuator, Process",
+      "Menghubungkan konsep kontrol dengan ME, Generator, Boiler, HVAC",
+      "Memahami pentingnya kontrol otomatis untuk keselamatan kapal"
+    ],
+    materials: [
+      "Definisi dan sejarah kontrol otomatis",
+      "Diagram blok sistem kontrol: SP → Error → Controller → Actuator → Process → Feedback",
+      "Open-loop vs Closed-loop: perbedaan dan contoh di kapal",
+      "Overview semua sistem permesinan kapal yang menggunakan kontrol",
+      "Aplikasi di Bulk Carrier dan Container Ship"
+    ],
+    integration: ["Main Engine", "Generator", "Boiler", "HVAC", "Refrigerasi"],
+    task: "Observasi dan buat laporan singkat: Identifikasi 3 sistem kontrol di atas kapal (dari referensi/video). Jelaskan jenis kontrol, sensor yang digunakan, dan tujuan kontrolnya."
+  },
+  {
+    week: 2,
+    icon: "📊",
+    title: "Macam-macam Kontrol Otomatis",
+    subtitle: "Jenis dan Klasifikasi Sistem Kontrol",
+    desc: "Mempelajari enam jenis kontrol: On-Off, Proportional, Integral, Derivative, PID, dan Sequential — kapan dan di mana digunakan.",
+    tags: ["Klasifikasi Kontrol", "Perbandingan"],
+    objectives: [
+      "Membedakan 6 jenis kontrol otomatis secara teori dan praktik",
+      "Memilih jenis kontrol yang tepat untuk setiap sistem kapal",
+      "Memahami perbedaan kebutuhan Bulk Carrier vs Container Ship",
+      "Menggambarkan diagram blok untuk setiap jenis kontrol"
+    ],
+    materials: [
+      "On-Off Control: prinsip dan deadband",
+      "P, PI, PID Controller: komponen dan formula",
+      "Sequential Control: step-by-step automation",
+      "Tabel perbandingan: sistem kapal vs jenis kontrol yang digunakan",
+      "Bulk Carrier vs Container Ship: perbedaan sistem kontrol"
+    ],
+    integration: ["ME Governor", "Boiler", "HVAC", "Steering Autopilot"],
+    task: "Cari 5 contoh sistem kontrol di kapal bulk carrier atau container ship. Untuk masing-masing: sebutkan jenis kontrolnya, variabel yang diukur, dan aktuator yang digunakan."
+  },
+  {
+    week: 3,
+    icon: "🔴",
+    title: "Kontrol ON–OFF",
+    subtitle: "Prinsip, Cara Kerja, dan Aplikasi",
+    desc: "Memahami kontrol paling sederhana: hanya dua kondisi ON atau OFF. Deadband, hysteresis, dan aplikasi langsung pada refrigerasi provision store kapal.",
+    tags: ["ON-OFF", "Refrigerasi", "Thermostat"],
+    objectives: [
+      "Menjelaskan prinsip kerja ON-OFF control dengan deadband",
+      "Merancang rangkaian ON-OFF untuk refrigerasi kapal",
+      "Menganalisis pengaruh ukuran deadband pada performa sistem",
+      "Mengidentifikasi semua aplikasi ON-OFF di kapal"
+    ],
+    materials: [
+      "Prinsip ON-OFF: hanya dua kondisi output",
+      "Deadband (hysteresis): mencegah switching terlalu cepat",
+      "Rangkaian listrik: sensor → relay → kontaktor → motor",
+      "Studi kasus: Provision Store Refrigeration (Chiller + Freezer Room)",
+      "Aplikasi: bilge alarm, AC kabin, boiler level, safety switch ME"
+    ],
+    integration: ["Provision Refrigerasi", "AC Kabin", "Bilge System", "Safety ME"],
+    task: "Buat simulasi rangkaian ON-OFF untuk sistem refrigerasi provision store. Gambar diagram rangkaian dan jelaskan alur kerjanya (setpoint -20°C, deadband ±2°C)."
+  },
+  {
+    week: 4,
+    icon: "📋",
+    title: "Kontrol Sekuensial",
+    subtitle: "Sequential Control: Urutan Operasi Otomatis",
+    desc: "Sistem yang mengeksekusi aksi secara berurutan dengan interlocking ketat. Start prosedur ME, boiler, purifier, dan ballast secara otomatis.",
+    tags: ["Sequential", "Interlocking", "PLC"],
+    objectives: [
+      "Menjelaskan prinsip kontrol sekuensial dengan interlocking",
+      "Menggambar flowchart sequential untuk start ME dan boiler",
+      "Mengidentifikasi kondisi interlock yang diperlukan",
+      "Membedakan kontrol ON-OFF vs Sequential"
+    ],
+    materials: [
+      "Definisi: berurutan, berbasis event/time, interlocking",
+      "Sequential Start Main Engine: 6 langkah dari pre-check hingga normal ops",
+      "Sequential Start Boiler: level air → fuel → ignition → pressure",
+      "Sequential Start Purifier: kecepatan → seal → feed → desludge",
+      "Ballast System: sequential + level sensor"
+    ],
+    integration: ["Main Engine Start", "Boiler Start", "Purifier", "Ballast System"],
+    task: "Gambarkan diagram sequential (flowchart) untuk prosedur start Boiler. Tunjukkan setiap step, kondisi transisi, dan interlock yang diperlukan."
+  },
+  {
+    week: 5,
+    icon: "💻",
+    title: "Simulasi Kontrol",
+    subtitle: "Praktik Simulasi ON-OFF & Sekuensial",
+    desc: "Workshop praktis simulasi sistem kontrol menggunakan software. Uji respon sistem, analisis grafik, dan dokumentasi dalam laporan praktik.",
+    tags: ["Simulasi", "Praktik", "Workshop"],
+    objectives: [
+      "Membuat simulasi ON-OFF untuk refrigerasi provision store",
+      "Membuat ladder diagram untuk kontrol sekuensial",
+      "Menganalisis respon sistem terhadap disturbance",
+      "Menyusun laporan praktik yang komprehensif"
+    ],
+    materials: [
+      "Software: FluidSIM, LabVIEW, TIA Portal (SIEMENS PLC)",
+      "Engine Room Simulator: UNITEST LER3D",
+      "Simulasi ON-OFF: grafik suhu provision store",
+      "Simulasi Sequential: cold start engine room",
+      "Laporan: screenshot, grafik respon, analisis"
+    ],
+    integration: ["Engine Room Simulator", "PLC Ladder", "Provision Refrigerasi"],
+    task: "Buat simulasi: (a) ON-OFF untuk provision refrigerator, (b) Sequential untuk start auxiliary engine. Sertakan diagram, grafik respon, dan analisis. Format PDF."
+  },
+  {
+    week: 6,
+    icon: "📐",
+    title: "Kontrol PID – Dasar Teori",
+    subtitle: "Proportional, Integral, Derivative Controller",
+    desc: "Memahami rumus dan cara kerja tiga komponen PID. Aplikasi pada ME governor, boiler, HVAC, dan sistem paling kritis di kapal.",
+    tags: ["PID", "Formula", "Governor"],
+    objectives: [
+      "Memahami dan menghitung output PID: u = Kp·e + Ki·∫e + Kd·de/dt",
+      "Menjelaskan peran P, I, dan D secara terpisah",
+      "Mengidentifikasi aplikasi PID di setiap sistem kapal",
+      "Membandingkan P vs PI vs PID controller"
+    ],
+    materials: [
+      "Formula PID lengkap: u(t) = Kp·e + Ki·∫e·dt + Kd·de/dt",
+      "Proportional: respons cepat tapi ada offset",
+      "Integral: hilangkan steady-state error",
+      "Derivative: kurangi overshoot",
+      "Aplikasi: ME governor, boiler pressure, HFO heater, steering autopilot"
+    ],
+    integration: ["ME Governor", "Boiler Pressure", "HFO Heater", "HVAC Chiller"],
+    task: "Kuis 5 soal: hitung output PID untuk skenario yang diberikan. Jelaskan perbedaan P, PI, dan PID controller dan kapan masing-masing digunakan di kapal."
+  },
+  {
+    week: 7,
+    icon: "📈",
+    title: "Parameter PID & Simulasi",
+    subtitle: "Analisis Respon dan Tuning Parameter",
+    desc: "Rise time, overshoot, settling time — cara menganalisis dan men-tune parameter Kp, Ki, Kd. Simulasi governor ME dan HVAC chiller.",
+    tags: ["Tuning PID", "Respon Sistem", "Kp Ki Kd"],
+    objectives: [
+      "Menganalisis respon sistem: rise time, overshoot, settling time",
+      "Menerapkan metode tuning Ziegler-Nichols",
+      "Membuat simulasi grafik respon variasi Kp",
+      "Memahami tantangan tuning HVAC kapal"
+    ],
+    materials: [
+      "Kriteria performa: rise time, OS%, settling time, steady-state error",
+      "4 metode tuning: trial-error, Z-N step, Z-N osilasi, auto-tuning PLC",
+      "Simulasi ME Governor: P vs PI vs PID comparison",
+      "Simulasi HVAC: chilled water temperature control",
+      "Tantangan: thermal load yang berubah-ubah di kapal"
+    ],
+    integration: ["ME Governor Simulation", "HVAC Chiller Control", "HFO Heater"],
+    task: "Buat simulasi PID untuk sistem HFO heater (target 120°C). Variasikan Kp (1, 2, 4). Gambar grafik respon dan analisis: mana yang terbaik dan mengapa?"
+  },
+  {
+    week: 8,
+    icon: "📡",
+    title: "Pengukuran Nilai Proses",
+    subtitle: "Sensor, Instrumen & Teknik Pengukuran",
+    desc: "Sensor suhu, tekanan, level, dan aliran di kapal. Thermocouple vs RTD/PT100, pressure transmitter 4-20mA, dan instrumen khusus HVAC.",
+    tags: ["Sensor", "Instrumen", "4-20mA"],
+    objectives: [
+      "Membedakan jenis sensor: thermocouple, RTD/PT100, thermistor",
+      "Memilih sensor yang tepat untuk setiap aplikasi kapal",
+      "Memahami cara kerja pressure, level, dan flow transmitter",
+      "Mengidentifikasi instrumen khusus untuk HVAC & refrigerasi"
+    ],
+    materials: [
+      "Thermocouple: Seebeck effect, range -200~+1600°C, exhaust gas",
+      "RTD/PT100: R=100Ω pada 0°C, linear, precision — HVAC & HFO line",
+      "Sensor tekanan: Bourdon gauge vs pressure transmitter 4-20mA",
+      "Sensor level: float, electrode, ultrasonic, radar",
+      "Instrumen HVAC: humidity, CO2 sensor, differential pressure, EEV"
+    ],
+    integration: ["HVAC Sensors", "Refrigerasi Instruments", "ME Monitoring"],
+    task: "Lab pengukuran: ukur dan catat suhu, tekanan, dan level. Bandingkan pembacaan sensor manual vs instrumen digital. Analisis error dan kalibrasi."
+  },
+  {
+    week: 9,
+    icon: "📝",
+    title: "Ujian Tengah Semester (UTS)",
+    subtitle: "Review Materi Minggu 1–8",
+    desc: "Review komprehensif seluruh materi Minggu 1-8. Ujian tertulis mencakup teori kontrol, sensor, aplikasi di kapal, dan studi kasus.",
+    tags: ["UTS", "Review", "Evaluasi"],
+    objectives: [
+      "Mengulang semua topik Minggu 1-8",
+      "Menyelesaikan soal UTS: pilihan ganda, B/S, dan uraian",
+      "Menganalisis studi kasus sistem kontrol kapal",
+      "Mengevaluasi pemahaman diri terhadap materi"
+    ],
+    materials: [
+      "Review Minggu 1-2: dasar kontrol dan klasifikasi",
+      "Review Minggu 3-4: ON-OFF dan Sequential",
+      "Review Minggu 5-7: simulasi dan PID",
+      "Review Minggu 8: sensor dan instrumen",
+      "Contoh soal dan pembahasan UTS"
+    ],
+    integration: ["Semua Sistem Kapal", "Integrasi Materi"],
+    task: "UJIAN TERTULIS. Kerjakan soal UTS dengan jujur dan mandiri. Waktu: 90 menit. Materi: semua topik Minggu 1-8."
+  },
+  {
+    week: 10,
+    icon: "📶",
+    title: "Transmisi Sinyal",
+    subtitle: "Jenis Sinyal Kontrol dan Cara Penyalurannya",
+    desc: "Dari pneumatik 3-15 psi hingga digital Modbus dan HART. Standar industri 4-20mA, protokol komunikasi kapal modern, dan instalasi kabel sinyal.",
+    tags: ["4-20mA", "Modbus", "HART", "Sinyal"],
+    objectives: [
+      "Membedakan 4 jenis sinyal: pneumatik, 4-20mA, voltage, digital",
+      "Memahami keunggulan 4-20mA sebagai standar kapal",
+      "Mengetahui protokol digital: Modbus RTU/TCP, HART, NMEA 2000",
+      "Melakukan instalasi kabel sinyal yang benar"
+    ],
+    materials: [
+      "Sinyal pneumatik: 3-15 psi, area berbahaya",
+      "4-20mA current loop: kenapa mulai 4mA? deteksi kabel putus",
+      "Modbus RTU/TCP: master-slave, RS-485, paling umum di kapal",
+      "HART Protocol: 2 arah dengan sensor, remote diagnostic",
+      "NMEA 2000: standar maritim untuk bridge equipment"
+    ],
+    integration: ["Transmitter Kapal", "DCS/PLC", "Bridge Equipment"],
+    task: "Identifikasi 5 instrumen di kapal yang menggunakan sinyal 4-20mA. Untuk setiap instrumen: parameter yang diukur, jenis transmitter, dan controller penerima."
+  },
+  {
+    week: 11,
+    icon: "🔩",
+    title: "Elemen Manipulator",
+    subtitle: "Aktuator dan Final Control Elements",
+    desc: "Control valve, VFD, solenoid valve, servo motor — semua aktuator yang mengeksekusi perintah controller di atas kapal.",
+    tags: ["Aktuator", "Control Valve", "VFD"],
+    objectives: [
+      "Mengidentifikasi dan menjelaskan 4 jenis aktuator utama",
+      "Memilih aktuator yang tepat untuk setiap aplikasi",
+      "Memahami karakteristik aliran control valve",
+      "Menghitung efisiensi energi dengan VFD (P ∝ RPM³)"
+    ],
+    materials: [
+      "Control Valve: globe, butterfly, ball — karakteristik linear vs equal %",
+      "VFD (Variable Frequency Drive): ubah frekuensi → ubah RPM → hemat energi",
+      "Solenoid Valve: ON-OFF cepat — fuel cut-off, refrigerant valve",
+      "Servo Motor: posisi presisi — steering, throttle, CPP pitch control",
+      "EEV (Electronic Expansion Valve): aktuator refrigerasi modern"
+    ],
+    integration: ["HVAC Fan VFD", "Refrigerant EEV", "Steering Servo", "Cargo Pump"],
+    task: "Identifikasi dan dokumentasikan 3 aktuator di lab atau kapal. Untuk setiap: foto/gambar, jenis, sinyal yang digunakan, aplikasi, dan cara kerjanya."
+  },
+  {
+    week: 12,
+    icon: "🖥️",
+    title: "Automatic Control Devices",
+    subtitle: "PLC, DCS, HMI, SCADA & ECR Automation",
+    desc: "Perangkat kontrol otomatis modern: PLC untuk lokal, DCS untuk terdistribusi, HMI untuk tampilan operator, dan SCADA untuk supervisory. Arsitektur ECR kapal.",
+    tags: ["PLC", "DCS", "HMI", "SCADA", "ECR"],
+    objectives: [
+      "Membedakan PLC, DCS, HMI, dan SCADA berdasarkan fungsi dan skalanya",
+      "Memahami arsitektur ECR dan UMS pada kapal modern",
+      "Mengetahui cara kerja PLC: scan cycle dan ladder diagram",
+      "Membandingkan arsitektur bulk carrier vs container ship"
+    ],
+    materials: [
+      "PLC: scan cycle I/O → program → output, ladder diagram kapal",
+      "DCS: Distributed Control System, node tersebar via network",
+      "HMI: tampilan real-time, alarm display, trend logging",
+      "SCADA: supervisory level, data acquisition, shore monitoring",
+      "UMS (Unattended Machinery Space): notasi kelas, alarm ke kamar"
+    ],
+    integration: ["Engine Control Room", "UMS System", "Cargo Management"],
+    task: "Gunakan Engine Room Simulator: identifikasi semua perangkat kontrol otomatis. Buat daftar: nama alat, fungsi, jenis sinyal I/O, dan sistem yang terhubung."
+  },
+  {
+    week: 13,
+    icon: "🛡️",
+    title: "Protective Devices",
+    subtitle: "Perangkat Proteksi & Keselamatan Sistem",
+    desc: "Garis pertahanan terakhir: safety relief valve, over-speed trip, HPCO/LPCO refrigerasi, dan semua alarm/trip yang wajib ada sesuai SOLAS & ISM Code.",
+    tags: ["Proteksi", "SOLAS", "ISM Code", "Safety"],
+    objectives: [
+      "Mengidentifikasi semua protective devices di kapal",
+      "Membedakan level ALARM (peringatan) dan TRIP (shutdown)",
+      "Memahami persyaratan SOLAS untuk safety systems",
+      "Merencanakan prosedur jika protective device aktif"
+    ],
+    materials: [
+      "Safety Relief Valve: boiler & kompresor — buang tekanan berlebih",
+      "Over-speed Trip ME: RPM > 110% → emergency fuel cut-off",
+      "Low LO Pressure Trip: < 1.5 bar → engine stop",
+      "HPCO/LPCO refrigerasi: high/low pressure compressor cutout",
+      "SOLAS Ch. II-1: wajib di semua kapal | ISM Code: maintenance & testing"
+    ],
+    integration: ["ME Safety", "Boiler Safety", "Refrigerasi Safety", "HVAC"],
+    task: "Studi kasus: Compressor provision store berhenti tiba-tiba. Identifikasi penyebab, susun urutan troubleshooting, dan tindakan yang harus diambil."
+  },
+  {
+    week: 14,
+    icon: "🚢",
+    title: "Studi Kasus Kapal Nyata",
+    subtitle: "Bulk Carrier & Container Ship Kontrol Nyata",
+    desc: "Analisis mendalam: MV Ocean Pride (Bulk Carrier) vs MV Star Pacific (Container Ship). HVAC chilled water, reefer monitoring 700+ unit, deck machinery, dan autopilot.",
+    tags: ["Bulk Carrier", "Container Ship", "Case Study"],
+    objectives: [
+      "Menganalisis arsitektur kontrol bulk carrier dan container ship",
+      "Memahami sistem reefer monitoring pada container ship",
+      "Mendeskripsikan sistem deck machinery: crane, winch, cargo pump",
+      "Menjelaskan cara kerja autopilot (PID) pada sistem kemudi"
+    ],
+    materials: [
+      "MV Ocean Pride (Handymax): ME MAN B&W, UMS, Kongsberg bridge",
+      "MV Star Pacific (Panamax): 5000 TEU, 700 reefer plugs, DCS K-Chief 600",
+      "HVAC chilled water: 2×800kW chiller, lead-lag logic, VFD pump",
+      "Deck machinery: crane PLC, winch constant tension, cargo pump VFD",
+      "Steering autopilot: heading error → PID → rudder angle ±35°"
+    ],
+    integration: ["ME", "Generator", "HVAC", "Reefer", "Crane", "Autopilot"],
+    task: "Pilih satu sistem: (a) HVAC chilled water, (b) Boiler control, atau (c) Cargo pump. Analisis lengkap: sensor, jenis kontrol, aktuator, protective devices. Video presentasi 5 menit."
+  },
+  {
+    week: 15,
+    icon: "🔨",
+    title: "Proyek Mini Sistem Kontrol",
+    subtitle: "Perancangan & Implementasi",
+    desc: "Merancang dan mengimplementasikan sistem kontrol sederhana untuk permesinan kapal. Dari block diagram, P&ID, wiring, hingga pengujian dan laporan.",
+    tags: ["Proyek", "Desain", "Implementasi"],
+    objectives: [
+      "Merancang sistem kontrol lengkap (sensor → controller → aktuator)",
+      "Membuat P&ID dan wiring diagram",
+      "Mengimplementasikan program kontrol (PLC/Arduino)",
+      "Menguji sistem dan menganalisis hasilnya"
+    ],
+    materials: [
+      "6 pilihan topik proyek: refrigerasi, boiler, HVAC, ballast, HFO heater, genset",
+      "Format laporan: BAB 1-6 dengan bobot penilaian per bab",
+      "Contoh proyek: provision store 3 ruangan (Meat, Fish, Chiller Room)",
+      "Panduan pengujian: normal ops, trip simulation, disturbance response",
+      "Timeline: desain → implementasi → laporan → presentasi"
+    ],
+    integration: ["Semua Sistem Terpilih"],
+    task: "Mulai proyek minggu ini: (1) Pilih topik, (2) Buat block diagram & P&ID, (3) Pilih komponen, (4) Buat wiring diagram, (5) Mulai programming. Konsultasi tiap Rabu 13:00-15:00."
+  },
+  {
+    week: 16,
+    icon: "🏆",
+    title: "Presentasi Proyek & UAS",
+    subtitle: "Pameran Hasil Proyek & Review Komprehensif",
+    desc: "Presentasi proyek mini 10 menit: demo sistem, penjelasan teknis, grafik pengujian, dan tanya jawab. Review komprehensif seluruh materi 16 minggu.",
+    tags: ["Presentasi", "UAS", "Review Komprehensif"],
+    objectives: [
+      "Mempresentasikan proyek mini secara profesional (10 menit)",
+      "Menjawab pertanyaan teknis dari penguji",
+      "Merefleksikan seluruh materi 16 minggu secara integratif",
+      "Memahami kompetensi yang diperlukan sebagai engineer kapal"
+    ],
+    materials: [
+      "Format presentasi: intro → demo → teknis → analisis → Q&A",
+      "Rubrik: Teknis (40%), Penjelasan (25%), Q&A (20%), Slide (15%)",
+      "Review komprehensif: semua 16 topik dalam satu gambar besar",
+      "Kompetensi STCW: OIC Engineering Watch (Model Course 7.04)",
+      "Pesan penutup: menjadi marine engineer yang handal"
+    ],
+    integration: ["Seluruh Sistem Permesinan Kapal"],
+    task: "PRESENTASI PROYEK MINI (10 menit + Q&A). Siapkan: demo sistem, slide maksimal 10 halaman, dan kemampuan menjawab pertanyaan teknis dari dosen dan rekan."
+  }
+];
+
+const curriculumData = [
+  { week: "Minggu 1", topic: "Dasar Kontrol Otomatis", sub: "Open-loop, Closed-loop, Elemen Kontrol", assessment: "Observasi" },
+  { week: "Minggu 2", topic: "Macam-macam Kontrol", sub: "On-Off, P, PI, PID, Sequential", assessment: "Diskusi Forum" },
+  { week: "Minggu 3", topic: "Kontrol ON-OFF", sub: "Deadband, Hysteresis, Refrigerasi Kapal", assessment: "Tugas Simulasi" },
+  { week: "Minggu 4", topic: "Kontrol Sekuensial", sub: "Start ME, Boiler, Purifier, Interlocking", assessment: "Flowchart" },
+  { week: "Minggu 5", topic: "Simulasi Kontrol", sub: "Praktik ER Simulator, Laporan", assessment: "Laporan Praktik" },
+  { week: "Minggu 6", topic: "Dasar PID", sub: "Formula P+I+D, Aplikasi Kapal", assessment: "Kuis" },
+  { week: "Minggu 7", topic: "Parameter PID & Simulasi", sub: "Tuning, Rise Time, Overshoot", assessment: "Laporan Grafik" },
+  { week: "Minggu 8", topic: "Pengukuran Nilai Proses", sub: "Sensor Suhu, Tekanan, Level, Flow", assessment: "Laporan Lab" },
+  { week: "Minggu 9", topic: "UTS", sub: "Review Materi Minggu 1-8", assessment: '<span class="badge-uts">UTS 25%</span>' },
+  { week: "Minggu 10", topic: "Transmisi Sinyal", sub: "4-20mA, Modbus, HART, NMEA 2000", assessment: "Identifikasi Lapangan" },
+  { week: "Minggu 11", topic: "Elemen Manipulator", sub: "Control Valve, VFD, Solenoid, Servo", assessment: "Laporan Alat" },
+  { week: "Minggu 12", topic: "Automatic Control Devices", sub: "PLC, DCS, HMI, SCADA, ECR", assessment: "Laporan Simulator" },
+  { week: "Minggu 13", topic: "Protective Devices", sub: "SOLAS, ISM Code, Safety Trip", assessment: "Studi Kasus" },
+  { week: "Minggu 14", topic: "Studi Kasus Kapal Nyata", sub: "Bulk Carrier vs Container Ship", assessment: "Video Presentasi" },
+  { week: "Minggu 15", topic: "Proyek Mini Desain", sub: "P&ID, Wiring, Programming", assessment: "Progress Report" },
+  { week: "Minggu 16", topic: "Presentasi Proyek & UAS", sub: "Demo Sistem, Review Komprehensif", assessment: '<span class="badge-uas">UAS 35%</span>' },
+];
+
+// Render modules
+function renderModules() {
+  const grid = document.getElementById('modulesGrid');
+  const parts = [
+    { label: '— BAGIAN 1: DASAR-DASAR KONTROL OTOMATIS —', weeks: [1,2,3,4,5] },
+    { label: '— BAGIAN 2: SISTEM KONTROL PID & PENGUKURAN —', weeks: [6,7,8,9] },
+    { label: '— BAGIAN 3: INSTRUMEN & PERANGKAT KONTROL —', weeks: [10,11,12,13] },
+    { label: '— BAGIAN 4: APLIKASI & PROYEK AKHIR —', weeks: [14,15,16] },
+  ];
+
+  let html = '';
+  parts.forEach(part => {
+    html += `<div class="part-divider">
+      <span class="part-divider-label">${part.label}</span>
+      <div class="part-divider-line"></div>
+    </div>`;
+    part.weeks.forEach(w => {
+      const m = modules[w-1];
+      html += `<div class="module-card" onclick="openModal(${w-1})">
+        <div class="module-header">
+          <span class="module-week">Minggu ${m.week}</span>
+          <span class="module-icon">${m.icon}</span>
+        </div>
+        <h3>${m.title}</h3>
+        <p class="module-desc">${m.desc}</p>
+        <div class="module-footer">
+          <div class="module-tags">
+            ${m.tags.slice(0,2).map(t => `<span class="module-tag">${t}</span>`).join('')}
+          </div>
+          <span class="module-arrow">→</span>
+        </div>
+      </div>`;
+    });
+  });
+  grid.innerHTML = html;
+}
+
+// Render curriculum
+function renderCurriculum() {
+  const tbody = document.getElementById('curriculumBody');
+  tbody.innerHTML = curriculumData.map(r => `
+    <tr>
+      <td>${r.week}</td>
+      <td><strong>${r.topic}</strong></td>
+      <td>${r.sub}</td>
+      <td>${r.assessment}</td>
+    </tr>
+  `).join('');
+}
+
+// Modal
+function openModal(idx) {
+  const m = modules[idx];
+  document.getElementById('modalWeekBadge').textContent = `Minggu ${m.week} dari 16`;
+  document.getElementById('modalTitle').textContent = `${m.icon} ${m.title}`;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-section">
+      <div class="modal-section-title">🎯 Tujuan Pembelajaran</div>
+      <ul class="modal-list">
+        ${m.objectives.map(o => `<li>${o}</li>`).join('')}
+      </ul>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">📚 Materi yang Dibahas</div>
+      <ul class="modal-list">
+        ${m.materials.map(mt => `<li>${mt}</li>`).join('')}
+      </ul>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">🔗 Integrasi Sistem</div>
+      <div class="modal-integration">
+        ${m.integration.map(i => `<span class="modal-int-tag">${i}</span>`).join('')}
+      </div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">📋 Tugas</div>
+      <div class="modal-task">${m.task}</div>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(el => {
+    if (el.isIntersecting) {
+      el.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+renderModules();
+renderCurriculum();
+
+// Observe newly created elements
+setTimeout(() => {
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}, 100);
+</script>
+</body>
+</html>
